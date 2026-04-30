@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>ProFit Sports Store | Gear Up. Perform Better.</title>
+    <!-- Google Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,600;14..32,700;14..32,800;14..32,900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Swiper JS (Carousel) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <!-- AOS Scroll Animations -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0A0C10;
+            color: #fff;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* Energetic Color Palette */
+        :root {
+            --black: #0a0c10;
+            --dark-blue: #0F172A;
+            --neon-green: #00FF88;
+            --orange: #FF5E1A;
+            --white: #FFFFFF;
+            --gray-bg: #11151f;
+        }
+
+        /* Typography */
+        h1, h2, h3 {
+            font-weight: 800;
+            letter-spacing: -0.02em;
+        }
+
+        /* Sticky Navbar Blur */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(12px);
+            background: rgba(10, 12, 16, 0.85);
+            border-bottom: 1px solid rgba(0, 255, 136, 0.2);
+            padding: 1rem 2rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--neon-green), var(--orange));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .search-bar {
+            display: flex;
+            background: #1e293b;
+            border-radius: 60px;
+            padding: 0.5rem 1rem;
+            align-items: center;
+        }
+
+        .search-bar input {
+            background: transparent;
+            border: none;
+            padding: 0.4rem;
+            color: white;
+            outline: none;
+            width: 200px;
+        }
+
+        .search-bar button {
+            background: none;
+            border: none;
+            color: var(--neon-green);
+            cursor: pointer;
+        }
+
+        .cart-icon {
+            font-size: 1.5rem;
+            cursor: pointer;
+            position: relative;
+            color: var(--white);
+        }
+
+        .cart-count {
+            background: var(--orange);
+            border-radius: 50%;
+            padding: 0.1rem 0.5rem;
+            font-size: 0.7rem;
+            position: absolute;
+            top: -8px;
+            right: -12px;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(120deg, rgba(0,0,0,0.75), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=2070&auto=format') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            padding: 2rem;
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 700px;
+            margin-left: 5%;
+        }
+
+        .hero h1 {
+            font-size: 4.5rem;
+            background: linear-gradient(to right, #fff, var(--neon-green));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin: 1rem 0;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 0.9rem 2rem;
+            font-weight: bold;
+            border-radius: 60px;
+            transition: 0.3s;
+            cursor: pointer;
+            border: none;
+            font-weight: 700;
+        }
+
+        .btn-primary {
+            background: var(--neon-green);
+            color: #000;
+        }
+        .btn-primary:hover {
+            background: var(--orange);
+            transform: scale(1.05);
+            box-shadow: 0 10px 20px rgba(255,94,26,0.3);
+        }
+        .btn-outline {
+            border: 2px solid var(--orange);
+            background: transparent;
+            color: white;
+        }
+        .btn-outline:hover {
+            background: var(--orange);
+            transform: scale(1.05);
+        }
+
+        /* Sections */
+        section {
+            padding: 5rem 2rem;
+        }
+        .section-title {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+            display: inline-block;
+            width: 100%;
+        }
+        .section-title:after {
+            content: '';
+            width: 80px;
+            height: 4px;
+            background: var(--neon-green);
+            display: block;
+            margin: 0.5rem auto 0;
+        }
+
+        /* Category Cards */
+        .categories-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 2rem;
+        }
+        .category-card {
+            background: var(--dark-blue);
+            padding: 2rem;
+            border-radius: 24px;
+            text-align: center;
+            width: 200px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: 1px solid rgba(0,255,136,0.3);
+        }
+        .category-card i {
+            font-size: 3rem;
+            color: var(--orange);
+            margin-bottom: 1rem;
+        }
+        .category-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--neon-green);
+            box-shadow: 0 20px 30px -10px rgba(0,255,136,0.2);
+        }
+        /* product grid */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 2rem;
+        }
+        .product-card {
+            background: #141a26;
+            border-radius: 24px;
+            overflow: hidden;
+            transition: 0.3s;
+            padding: 1rem;
+        }
+        .product-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 16px;
+            transition: transform 0.3s;
+        }
+        .product-card:hover img {
+            transform: scale(1.05);
+        }
+        .product-info {
+            padding: 1rem 0;
+        }
+        .price {
+            color: var(--neon-green);
+            font-weight: bold;
+            font-size: 1.3rem;
+        }
+        .add-to-cart {
+            background: var(--orange);
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 40px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+            width: 100%;
+        }
+        .add-to-cart:hover {
+            background: #ff7b3a;
+        }
+
+        /* Slider */
+        .swiper {
+            padding: 1rem;
+        }
+        .trending-tag {
+            background: var(--orange);
+            display: inline-block;
+            padding: 0.2rem 0.8rem;
+            border-radius: 40px;
+            font-size: 0.8rem;
+        }
+
+        /* Offers banner */
+        .offer-banner {
+            background: linear-gradient(135deg, #FF5E1A, #c73c00);
+            border-radius: 36px;
+            padding: 3rem;
+            text-align: center;
+        }
+        .countdown {
+            font-size: 2rem;
+            font-weight: bold;
+            background: #00000080;
+            display: inline-block;
+            padding: 0.5rem 1.5rem;
+            border-radius: 60px;
+        }
+
+        /* Why choose */
+        .features-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 2rem;
+        }
+        .feature {
+            text-align: center;
+            width: 220px;
+        }
+        .feature i {
+            font-size: 3rem;
+            color: var(--neon-green);
+        }
+
+        /* Reviews */
+        .review-card {
+            background: #0F172A;
+            padding: 1.5rem;
+            border-radius: 24px;
+            border-left: 5px solid var(--orange);
+        }
+
+        /* Contact */
+        .contact-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            justify-content: space-between;
+        }
+        .contact-form {
+            flex: 1;
+            background: #141a26;
+            padding: 2rem;
+            border-radius: 28px;
+        }
+        .contact-form input, .contact-form textarea {
+            width: 100%;
+            background: #1e293b;
+            border: none;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border-radius: 40px;
+            color: white;
+        }
+        .map {
+            flex: 1;
+            background: #1e293b;
+            border-radius: 28px;
+            overflow: hidden;
+        }
+        /* footer */
+        footer {
+            background: #03060b;
+            padding: 3rem 2rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 2rem;
+        }
+        /* floating button */
+        .floating-shop {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--neon-green);
+            padding: 1rem 1.8rem;
+            border-radius: 60px;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(0,255,136,0.5);
+            z-index: 99;
+            cursor: pointer;
+        }
+        /* music player */
+        .music-toggle {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            background: rgba(0,0,0,0.7);
+            backdrop-filter: blur(5px);
+            padding: 0.8rem 1rem;
+            border-radius: 60px;
+            z-index: 99;
+            cursor: pointer;
+            font-size: 1.2rem;
+        }
+        /* cart sidebar */
+        .cart-sidebar {
+            position: fixed;
+            top: 0;
+            right: -450px;
+            width: 380px;
+            height: 100%;
+            background: #0F172A;
+            backdrop-filter: blur(20px);
+            z-index: 2000;
+            transition: 0.3s;
+            padding: 2rem;
+            overflow-y: auto;
+            box-shadow: -5px 0 20px rgba(0,0,0,0.5);
+        }
+        .cart-sidebar.open {
+            right: 0;
+        }
+        .close-cart {
+            float: right;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .navbar { flex-direction: column; }
+            .cart-sidebar { width: 100%; right: -100%; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Sticky Navbar -->
+<div class="navbar">
+    <div class="logo">⚡ ProFit Sports</div>
+    <div class="search-bar">
+        <input type="text" id="searchInput" placeholder="Search gear...">
+        <button id="searchBtn"><i class="fas fa-search"></i></button>
+    </div>
+    <div style="display: flex; gap: 1.5rem; align-items:center;">
+        <div class="cart-icon" id="cartIcon">
+            <i class="fas fa-shopping-cart"></i>
+            <span class="cart-count" id="cartCount">0</span>
+        </div>
+    </div>
+</div>
+
+<!-- Music Toggle & Floating Button -->
+<div class="music-toggle" id="musicToggle">
+    <i class="fas fa-music"></i> 🔈 Play
+</div>
+<div class="floating-shop" id="floatingShopBtn">
+    <i class="fas fa-bolt"></i> Shop Now
+</div>
+
+<!-- Cart Sidebar -->
+<div id="cartSidebar" class="cart-sidebar">
+    <div class="close-cart" id="closeCartBtn">&times;</div>
+    <h2>Your Cart</h2>
+    <div id="cartItemsList"></div>
+    <div id="cartTotal" style="font-weight: bold; margin-top: 1rem;"></div>
+    <button class="btn-primary" style="width:100%; margin-top:1rem;" id="checkoutBtn">Checkout →</button>
+</div>
+
+<main>
+    <!-- Hero -->
+    <section class="hero" data-aos="fade-up">
+        <div class="hero-content">
+            <h1>Gear Up.<br>Perform Better.</h1>
+            <p>Top-quality equipment for every sport</p>
+            <div class="btn-group">
+                <button class="btn btn-primary" id="shopNowHero">Shop Now</button>
+                <button class="btn btn-outline" id="exploreCategories">Explore Categories</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Store -->
+    <section data-aos="fade-up">
+        <h2 class="section-title">About ProFit</h2>
+        <div style="max-width: 800px; margin: auto; text-align: center; font-size: 1.2rem; line-height: 1.5;">
+            At ProFit Sports Store, we fuse durability, cutting-edge design, and performance-driven engineering. Trusted by athletes across 30+ countries, our mission is to fuel your best performance.
+        </div>
+    </section>
+
+    <!-- Product Categories -->
+    <section data-aos="fade-up">
+        <h2 class="section-title">Shop by Category</h2>
+        <div class="categories-grid" id="categoriesContainer">
+            <!-- dynamic but static for demo -->
+            <div class="category-card" data-cat="Fitness"><i class="fas fa-dumbbell"></i><h3>Fitness Equip</h3></div>
+            <div class="category-card" data-cat="Cricket"><i class="fas fa-baseball-ball"></i><h3>Cricket Gear</h3></div>
+            <div class="category-card" data-cat="Football"><i class="fas fa-futbol"></i><h3>Football Gear</h3></div>
+            <div class="category-card" data-cat="Accessories"><i class="fas fa-heartbeat"></i><h3>Gym Accessories</h3></div>
+            <div class="category-card" data-cat="Outdoor"><i class="fas fa-hiking"></i><h3>Outdoor Sports</h3></div>
+        </div>
+    </section>
+
+    <!-- Featured Products -->
+    <section data-aos="fade-up">
+        <h2 class="section-title">🔥 Featured Products</h2>
+        <div class="products-grid" id="featuredProductsGrid"></div>
+    </section>
+
+    <!-- Best Sellers Carousel -->
+    <section data-aos="fade-up">
+        <h2 class="section-title">🏆 Best Sellers & Trending</h2>
+        <div class="swiper mySwiper">
+            <div class="swiper-wrapper" id="trendingSlider"></div>
+            <div class="swiper-pagination"></div>
+            <div class="swiper-button-next"></div>
+            <div class="swiper-button-prev"></div>
+        </div>
+    </section>
+
+    <!-- Offers Banner -->
+    <section data-aos="zoom-in">
+        <div class="offer-banner">
+            <h2>FLAT 30% OFF on Gym Equipment</h2>
+            <p>Use code: PROFIT30</p>
+            <div class="countdown" id="countdownTimer">23:59:59</div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section data-aos="fade-up">
+        <h2 class="section-title">Why Choose Us</h2>
+        <div class="features-grid">
+            <div class="feature"><i class="fas fa-medal"></i><h3>High Quality</h3><p>Pro-grade materials</p></div>
+            <div class="feature"><i class="fas fa-truck-fast"></i><h3>Fast Delivery</h3><p>2-day shipping</p></div>
+            <div class="feature"><i class="fas fa-tag"></i><h3>Affordable Prices</h3><p>Best price guarantee</p></div>
+            <div class="feature"><i class="fas fa-star"></i><h3>Trusted by Athletes</h3><p>10K+ reviews</p></div>
+        </div>
+    </section>
+
+    <!-- Customer Reviews Slider -->
+    <section data-aos="fade-up">
+        <h2 class="section-title">Athlete Reviews</h2>
+        <div class="swiper reviewSwiper">
+            <div class="swiper-wrapper">
+                <div class="swiper-slide review-card">⭐⭐⭐⭐⭐ "Incredible durability. ProFit changed my training!" - Alex M.</div>
+                <div class="swiper-slide review-card">⭐⭐⭐⭐⭐ "High-performance cricket bats. Highly recommend." - Rahul S.</div>
+                <div class="swiper-slide review-card">⭐⭐⭐⭐⭐ "Fast delivery & amazing support. 5 stars!" - Jenna K.</div>
+            </div>
+            <div class="swiper-pagination"></div>
+        </div>
+    </section>
+
+    <!-- Contact & Location -->
+    <section data-aos="fade-up">
+        <h2 class="section-title">Hit The Gym With Us</h2>
+        <div class="contact-grid">
+            <div class="contact-form">
+                <input type="text" placeholder="Your Name">
+                <input type="email" placeholder="Email">
+                <textarea rows="3" placeholder="Message"></textarea>
+                <button class="btn-primary">Send Message</button>
+                <div style="margin-top:1rem;"><i class="fab fa-instagram"></i> <i class="fab fa-twitter"></i> <i class="fab fa-facebook"></i> <i class="fab fa-youtube"></i></div>
+            </div>
+            <div class="map">
+                <iframe width="100%" height="100%" style="border:0; min-height:300px;" loading="lazy" src="https://maps.google.com/maps?q=Los%20Angeles%20Sports%20Arena&t=&z=13&ie=UTF8&iwloc=&output=embed"></iframe>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div><h3>ProFit Sports</h3><p>Fuel Your Passion</p></div>
+    <div><h4>Quick Links</h4><p>About | Contact | Offers</p></div>
+    <div><h4>Newsletter</h4><input type="email" placeholder="your@email.com"><button class="btn-primary">Subscribe</button></div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+    // product data
+    const products = [
+        { id: 1, name: "Adjustable Dumbbell", price: 199, category: "Fitness", image: "https://images.unsplash.com/photo-1584735935682-2f2b69dff9d2?w=400&auto=format", hot: true, featured: true },
+        { id: 2, name: "Pro Cricket Bat", price: 89, category: "Cricket", image: "https://images.unsplash.com/photo-1531415074968-036ba1b575da?w=400&auto=format", hot: true, featured: true },
+        { id: 3, name: "Football Boots", price: 120, category: "Football", image: "https://images.unsplash.com/photo-1599058917212-d750089bc07e?w=400&auto=format", hot: false, featured: true },
+        { id: 4, name: "Resistance Bands", price: 29, category: "Accessories", image: "https://images.unsplash.com/photo-1598971639058-fab3c3109b1b?w=400&auto=format", hot: true, featured: true },
+        { id: 5, name: "Climbing Rope", price: 55, category: "Outdoor", image: "https://images.unsplash.com/photo-1575311373937-040b8e1fd5b6?w=400&auto=format", featured: false, hot: true },
+        { id: 6, name: "Smart Jump Rope", price: 34, category: "Fitness", image: "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=400&auto=format", featured: false, hot: true },
+    ];
+
+    let cart = [];
+    function updateCartUI() {
+        document.getElementById('cartCount').innerText = cart.reduce((sum, i) => sum + i.quantity, 0);
+        const cartContainer = document.getElementById('cartItemsList');
+        if(cartContainer) {
+            if(cart.length === 0) cartContainer.innerHTML = "<p>Cart is empty</p>";
+            else cartContainer.innerHTML = cart.map(item => `<div style="display:flex; justify-content:space-between; margin: 1rem 0"><span>${item.name} x${item.quantity}</span><span>$${item.price * item.quantity}</span><button class="remove-item" data-id="${item.id}" style="background:red; border:none; padding:2px 8px;">X</button></div>`).join('');
+            document.querySelectorAll('.remove-item').forEach(btn => btn.addEventListener('click', (e) => {
+                const id = parseInt(btn.dataset.id);
+                cart = cart.filter(i => i.id !== id);
+                updateCartUI();
+            }));
+            const total = cart.reduce((sum,i)=> sum + i.price * i.quantity,0);
+            document.getElementById('cartTotal').innerHTML = `Total: $${total.toFixed(2)}`;
+        }
+    }
+    function addToCart(product) {
+        const exist = cart.find(i => i.id === product.id);
+        if(exist) exist.quantity++;
+        else cart.push({...product, quantity:1});
+        updateCartUI();
+        alert(`${product.name} added to cart!`);
+    }
+    function renderFeatured() {
+        const featuredDiv = document.getElementById('featuredProductsGrid');
+        const featuredProds = products.filter(p => p.featured);
+        featuredDiv.innerHTML = featuredProds.map(p => `
+            <div class="product-card">
+                <img src="${p.image}" alt="${p.name}">
+                <div class="product-info">
+                    <h3>${p.name}</h3>
+                    <div class="price">$${p.price}</div>
+                    <button class="add-to-cart" data-id="${p.id}">Add to Cart</button>
+                </div>
+            </div>
+        `).join('');
+        document.querySelectorAll('.add-to-cart').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const id = parseInt(btn.dataset.id);
+                const product = products.find(p => p.id === id);
+                addToCart(product);
+            });
+        });
+    }
+
+    function renderTrendingSlider() {
+        const trending = products.filter(p => p.hot);
+        const swiperWrapper = document.getElementById('trendingSlider');
+        swiperWrapper.innerHTML = trending.map(p => `
+            <div class="swiper-slide">
+                <div class="product-card" style="margin:0.5rem">
+                    <span class="trending-tag">Hot 🔥</span>
+                    <img src="${p.image}" style="height:180px; width:100%; object-fit:cover">
+                    <h3>${p.name}</h3>
+                    <div class="price">$${p.price}</div>
+                    <button class="add-cart-slider" data-id="${p.id}">Add to Cart</button>
+                </div>
+            </div>
+        `).join('');
+        document.querySelectorAll('.add-cart-slider').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const id = parseInt(btn.dataset.id);
+                const product = products.find(p => p.id === id);
+                addToCart(product);
+            });
+        });
+        new Swiper('.mySwiper', { slidesPerView: 1, spaceBetween: 20, breakpoints: { 640: { slidesPerView: 2 }, 1024: { slidesPerView: 3 } }, navigation: { nextEl: '.swiper-button-next', prevEl: '.swiper-button-prev' }, pagination: { el: '.swiper-pagination' } });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        AOS.init({ duration: 800, once: false, mirror: true });
+        renderFeatured();
+        renderTrendingSlider();
+        new Swiper('.reviewSwiper', { loop: true, pagination: { el: '.swiper-pagination' }, autoplay: { delay: 3000 } });
+
+        // countdown timer 24h
+        let end = new Date().getTime() + (24 * 3600000);
+        function updateCountdown() {
+            let now = new Date().getTime();
+            let diff = end - now;
+            if(diff <=0) { document.getElementById('countdownTimer').innerHTML = "EXPIRED"; return; }
+            let hrs = Math.floor(diff / 3600000);
+            let mins = Math.floor((diff % 3600000)/60000);
+            let secs = Math.floor((diff % 60000)/1000);
+            document.getElementById('countdownTimer').innerHTML = `${hrs.toString().padStart(2,'0')}:${mins.toString().padStart(2,'0')}:${secs.toString().padStart(2,'0')}`;
+        }
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+
+        // Cart Interactions
+        const cartIconBtn = document.getElementById('cartIcon');
+        const cartSide = document.getElementById('cartSidebar');
+        const closeCart = document.getElementById('closeCartBtn');
+        cartIconBtn.addEventListener('click', () => cartSide.classList.add('open'));
+        closeCart.addEventListener('click', () => cartSide.classList.remove('open'));
+        document.getElementById('floatingShopBtn').addEventListener('click', () => { document.getElementById('shopNowHero').scrollIntoView({behavior:'smooth'}); window.scrollTo(0, window.innerHeight); });
+        document.getElementById('shopNowHero').addEventListener('click', () => document.getElementById('featuredProductsGrid').scrollIntoView({behavior:'smooth'}));
+        document.getElementById('exploreCategories').addEventListener('click', () => document.querySelector('.categories-grid').scrollIntoView({behavior:'smooth'}));
+        
+        // search filter
+        document.getElementById('searchBtn').addEventListener('click', () => {
+            let term = document.getElementById('searchInput').value.toLowerCase();
+            let filtered = products.filter(p => p.name.toLowerCase().includes(term));
+            const featuredDiv = document.getElementById('featuredProductsGrid');
+            featuredDiv.innerHTML = filtered.map(p => `<div class="product-card"><img src="${p.image}"><h3>${p.name}</h3><div class="price">$${p.price}</div><button class="add-to-cart" data-id="${p.id}">Add to Cart</button></div>`).join('');
+            document.querySelectorAll('.add-to-cart').forEach(btn => { btn.addEventListener('click', (e) => { const id = parseInt(btn.dataset.id); const product = products.find(p => p.id === id); addToCart(product); }) });
+            if(filtered.length===0) featuredDiv.innerHTML = "<p>No products found</p>";
+        });
+        // category filter + interactive cards
+        document.querySelectorAll('.category-card').forEach(card => {
+            card.addEventListener('click', () => {
+                const cat = card.getAttribute('data-cat');
+                let filteredCat = products.filter(p => p.category.toLowerCase() === cat.toLowerCase());
+                const featuredDiv = document.getElementById('featuredProductsGrid');
+                featuredDiv.innerHTML = filteredCat.map(p => `<div class="product-card"><img src="${p.image}"><h3>${p.name}</h3><div class="price">$${p.price}</div><button class="add-to-cart" data-id="${p.id}">Add to Cart</button></div>`).join('');
+                document.querySelectorAll('.add-to-cart').forEach(btn => { btn.addEventListener('click', (e) => { const id = parseInt(btn.dataset.id); const product = products.find(p => p.id === id); addToCart(product); }) });
+            });
+        });
+        // background music (low volume autoplay attempt - user interaction required)
+        let audio = new Audio('https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3');
+        audio.loop = true;
+        audio.volume = 0.2;
+        let musicPlaying = false;
+        const musicBtn = document.getElementById('musicToggle');
+        musicBtn.addEventListener('click', () => {
+            if(!musicPlaying) {
+                audio.play().catch(e=>console.log("autoplay blocked, click play"));
+                musicBtn.innerHTML = '<i class="fas fa-stop"></i> Pause';
+                musicPlaying = true;
+            } else {
+                audio.pause();
+                musicBtn.innerHTML = '<i class="fas fa-music"></i> Play';
+                musicPlaying = false;
+            }
+        });
+        // attempt first interaction soft start
+        document.body.addEventListener('click', function once() {
+            if(!musicPlaying) { audio.play().catch(()=>{}); musicPlaying = true; musicBtn.innerHTML = '<i class="fas fa-stop"></i> Pause'; }
+            document.body.removeEventListener('click', once);
+        }, { once: true });
+    });
+</script>
+</body>
+</html>
